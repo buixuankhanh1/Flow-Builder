@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Flow Builder - Phiên Bản Đầy Đủ</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <button id="addNodeBtn" type="button">+ Thêm Node</button>
+    <button id="clearWiresBtn" type="button" class="secondary">Xóa dây nối</button>
+    <div class="divider"></div>
+    <button id="stepBtn" type="button" class="step-btn">⏭ Chạy 1 bước</button>
+    <button id="autoRunBtn" type="button" class="run-btn">▶ Chạy tự động</button>
+    <button id="resetSimBtn" type="button" class="secondary">↺ Đặt lại</button>
+    <div class="divider"></div>
+    <button id="exportJsonBtn" type="button" class="secondary">⬇ Xuất JSON</button>
+    <button id="importJsonBtn" type="button" class="secondary">⬆ Nhập JSON</button>
+    <button id="clearStorageBtn" type="button" class="secondary">🗑 Xóa lưu tạm</button>
+  </header>
+
+  <main id="canvas" class="canvas">
+    <svg id="wiresLayer" class="wires-layer"></svg>
+
+    <aside class="log-panel">
+      <div class="log-title">Nhật ký mô phỏng & thao tác</div>
+      <div id="logList"></div>
+    </aside>
+  </main>
+
+  <!-- Modal dùng chung cho Sửa Node và Nhập JSON -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modalTitle">Tiêu đề Modal</h2>
+        <button id="modalCloseBtn" type="button" class="mini-btn" title="Đóng">✕</button>
+      </div>
+
+      <div id="editNodeFields" class="modal-body hidden">
+        <label class="field-label" for="nodeTitleInput">Tên Node</label>
+        <input id="nodeTitleInput" type="text" class="field-input" placeholder="Ví dụ: Kiểm tra ngưỡng" />
+
+        <label class="field-label" for="nodeOpSelect">Loại xử lý / Phép tính</label>
+        <select id="nodeOpSelect" class="field-input">
+          <option value="set">Gán giá trị (set = số)</option>
+          <option value="add">Cộng thêm (add + số)</option>
+          <option value="sub">Trừ đi (sub - số)</option>
+          <option value="mul">Nhân với (mul × số)</option>
+          <option value="if_gt">Điều kiện rẽ nhánh (nếu &gt; số)</option>
+        </select>
+
+        <label class="field-label" for="nodeOperandInput">Tham số / Ngưỡng so sánh (số)</label>
+        <input id="nodeOperandInput" type="number" step="any" class="field-input" placeholder="Ví dụ: 15" />
+      </div>
+
+      <div id="importJsonFields" class="modal-body hidden">
+        <label class="field-label" for="jsonTextarea">Dán nội dung JSON của sơ đồ</label>
+        <textarea id="jsonTextarea" class="field-textarea" rows="10" placeholder='{"nodes": [...], "connections": [...]}'></textarea>
+      </div>
+
+      <div id="modalError" class="modal-error hidden"></div>
+
+      <div class="modal-footer">
+        <button id="modalCancelBtn" type="button" class="secondary">Hủy</button>
+        <button id="modalConfirmBtn" type="button">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
